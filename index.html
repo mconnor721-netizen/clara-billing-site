@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clara | Your Billing, Clearly.</title>
+    
+    <!-- SEO & Social Sharing Tags -->
+    <link rel="canonical" href="https://clarabilling.com/">
+    <meta name="description" content="Clara is the AI-powered billing platform for mental health practices. Automate billing, scrub claims, and predict denials.">
+    <meta property="og:title" content="Clara | Your Billing, Clearly.">
+    <meta property="og:description" content="AI-powered billing platform for mental health practices. Automate billing, scrub claims, and predict denials.">
+    <meta property="og:url" content="https://clarabilling.com/">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clara: {
+                            navy: '#1F304B',
+                            cyan: '#22D3EE',
+                            slate: '#F8FAFC',
+                            text: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #1F304B 0%, #314b70 100%); }
+        .blob { position: absolute; filter: blur(60px); z-index: -1; opacity: 0.3; }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; }
+        .pricing-card { transition: all 0.3s ease; }
+        .pricing-card:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(31, 48, 75, 0.15); }
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #1F304B;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 2px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-clara-slate text-clara-navy">
+
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- LOGO IMPLEMENTATION -->
+                <div class="flex items-center gap-1 text-4xl font-bold tracking-tight text-clara-navy cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="lowercase">clara</span>
+                    <span class="block w-3 h-3 rounded-full bg-clara-cyan ml-1 mb-3"></span> 
+                </div>
+                
+                <div class="hidden md:flex space-x-10 text-sm font-medium text-slate-500 items-center">
+                    <a href="#about" class="hover:text-clara-navy transition">About</a>
+                    <a href="#stats" class="hover:text-clara-navy transition">Why Clara?</a>
+                    <a href="#calculator" class="hover:text-clara-navy transition text-clara-cyan font-bold">ROI Calculator</a>
+                    <a href="#pricing" class="hover:text-clara-navy transition">Pricing</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="https://app.clarabilling.com" target="_blank" class="text-slate-600 font-medium text-sm hover:text-clara-navy">Log in</a>
+                    <a href="#contact" class="bg-clara-navy text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-opacity-90 transition shadow-lg shadow-clara-navy/20">Request Access</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-32 overflow-hidden bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-clara-navy text-xs font-bold uppercase tracking-wide mb-8">
+                    <i class="fas fa-sparkles text-clara-cyan"></i> AI-Powered Billing Platform
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold text-clara-navy tracking-tight mb-8 leading-tight">
+                    Your Billing, <span class="text-transparent bg-clip-text bg-gradient-to-r from-clara-navy to-clara-cyan">Clearly.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-500 mb-12 leading-relaxed max-w-3xl mx-auto font-light">
+                    The AI autopilot for therapy practice billing. Clara automates claim submission, tracks payments, fixes denials, and gives you real-time revenue clarity.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="px-8 py-4 bg-clara-navy text-white rounded-xl font-semibold shadow-xl shadow-clara-navy/20 hover:bg-opacity-90 transition transform hover:-translate-y-1 text-lg">
+                        Request Early Access
+                    </a>
+                    <a href="https://app.clarabilling.com" target="_blank" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition flex items-center justify-center gap-2 text-lg">
+                        <i class="fas fa-play text-clara-cyan"></i> See the Demo
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center justify-center gap-8 text-sm font-medium text-slate-400">
+                    <span class="flex items-center gap-2"><i class="fas fa-shield-alt"></i> HIPAA Compliant</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-server"></i> SOC-2 Ready</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-bolt"></i> 5-Min Setup</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Abstract Background Blobs -->
+        <div class="blob bg-clara-cyan w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2 opacity-10"></div>
+        <div class="blob bg-clara-navy w-96 h-96 rounded-full bottom-0 right-0 translate-x-1/2 translate-y-1/2 opacity-5"></div>
+    </section>
+
+    <!-- CALCULATOR SECTION -->
+    <section id="calculator" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-clara-navy">Calculate Your ROI</h2>
+                <p class="text-slate-500 mt-2">See exactly how much revenue you are losing to high fees.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Inputs -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-clara-navy mb-6 flex items-center gap-2">
+                        <span class="bg-clara-navy text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                        Tell us about your practice
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <!-- Clinicians Input -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-slate-700">Number of Clinicians</label>
+                                <span class="text-clara-cyan font-bold text-lg" id="clinician-display">5</span>
+                            </div>
+                            <input type="range" id="clinician-input" min="1" max="30" value="5" step="1">
+                        </div>
+
+                        <!-- Revenue Input -->
+                        <div>
+                            <label class="text-sm font-bold text-slate-700 block mb-2">Est. Monthly Revenue</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                                <input type="number" id="revenue-input" value="50000" class="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-clara-cyan font-bold text-clara-navy" placeholder="50000">
+                            </div>
+                        </div>
+
+                        <!-- Current Cost Toggle -->
+                        <div>
+                            <label class="text-sm font-bold text-slate-700 block mb-2">Current Billing Cost</label>
+                            <div class="flex gap-2">
+                                <button onclick="setCostType('percent')" id="btn-percent" class="flex-1 py-3 border border-clara-navy bg-clara-navy text-white rounded-xl text-sm font-bold transition">Billing Agency (6%)</button>
+                                <button onclick="setCostType('admin')" id="btn-admin" class="flex-1 py-3 border border-slate-200 bg-white text-slate-600 rounded-xl text-sm font-bold transition hover:border-clara-navy">In-House Admin</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Results Card -->
+                <div class="bg-clara-navy text-white p-10 rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[400px]">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-clara-cyan rounded-full blur-3xl opacity-20 -mr-10 -mt-10"></div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-lg font-medium text-slate-300 mb-8 border-b border-slate-700 pb-4">Projected Annual Savings</h3>
+                        
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex items-center gap-2 text-clara-cyan mb-1">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span class="text-xs font-bold uppercase tracking-wider">Cash Savings</span>
+                                </div>
+                                <p class="text-6xl font-bold tracking-tight" id="savings-display">$13,000</p>
+                                <p class="text-sm text-slate-400 mt-2">vs. your current billing setup</p>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center gap-2 text-clara-cyan mb-1">
+                                    <i class="fas fa-clock"></i>
+                                    <span class="text-xs font-bold uppercase tracking-wider">Time Reclaimed</span>
+                                </div>
+                                <p class="text-4xl font-bold" id="time-display">240 Hours</p>
+                                <p class="text-sm text-slate-400 mt-1">per year removed from admin work</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-700 relative z-10">
+                        <button onclick="scrollToContact()" class="w-full py-4 bg-clara-cyan text-clara-navy font-bold rounded-xl hover:bg-white transition flex items-center justify-center gap-2 shadow-lg shadow-clara-cyan/20">
+                            Unlock These Savings <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us / Mission Section -->
+    <section id="about" class="py-24 bg-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-clara-navy mb-8">Why We Built Clara</h2>
+            <div class="prose prose-lg mx-auto text-slate-600 leading-relaxed space-y-8">
+                <p>
+                    We are therapists and practice owners, just like you. We didn't start this company because we wanted to build software. We started it because we were tired of losing <strong>10 hours a week</strong> to administrative overload.
+                </p>
+                <div class="border-l-4 border-clara-cyan pl-6 text-left italic bg-slate-50 p-6 rounded-r-xl shadow-sm border border-slate-100">
+                    "We watched 10-20% of our revenue disappear into denial black holes while paying billing agencies 5% of our hard-earned income to do manual data entry."
+                </div>
+                <p class="text-xl font-bold text-clara-navy">
+                    We built Clara because your practice should grow because of better care, not better paperwork. Therapists didn't go to grad school to chase denials.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mock Dashboard Visualization -->
+    <section class="py-24 bg-slate-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-clara-navy mb-4">Billing that works as hard as you do</h2>
+                <p class="text-slate-500 text-lg">Clara saves 10 hours a week — and about 3 headaches a day.</p>
+            </div>
+
+            <!-- Dashboard UI Mockup -->
+            <div class="relative bg-white rounded-3xl shadow-2xl shadow-clara-navy/10 border border-slate-200 overflow-hidden max-w-6xl mx-auto ring-1 ring-slate-900/5">
+                <!-- Fake Browser Header -->
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center gap-4">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                        <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                        <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                    </div>
+                    <div class="flex-1 bg-white h-8 rounded-md flex items-center px-4 text-xs text-slate-400 border border-slate-200 shadow-sm">app.clarabilling.com/dashboard</div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="p-8 grid grid-cols-1 md:grid-cols-12 gap-8 bg-slate-50/50">
+                    <!-- Left Sidebar (Mini) -->
+                    <div class="hidden md:flex col-span-1 flex-col items-center space-y-8 border-r border-slate-200 pr-6">
+                        <div class="h-10 w-10 bg-clara-navy rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">C</div>
+                        <div class="space-y-8 w-full flex flex-col items-center text-slate-400 pt-4">
+                             <i class="fas fa-home text-clara-cyan text-xl drop-shadow-sm"></i>
+                             <i class="fas fa-file-invoice-dollar hover:text-clara-navy transition text-xl"></i>
+                             <i class="fas fa-users hover:text-clara-navy transition text-xl"></i>
+                             <i class="fas fa-chart-pie hover:text-clara-navy transition text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="col-span-12 md:col-span-11">
+                        <div class="flex justify-between items-center mb-8">
+                            <div>
+                                <h3 class="text-2xl font-bold text-clara-navy">Financial Command Center</h3>
+                                <p class="text-sm text-slate-500 font-medium">Practice Overview • November 2025</p>
+                            </div>
+                            <div class="flex gap-3">
+                                <span class="bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 shadow-sm">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Data
+                                </span>
+                                <button class="bg-clara-navy text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-opacity-90">
+                                    Export Report
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 5-Metric Grid -->
+                        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+                            <!-- Revenue -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:border-clara-cyan/50 transition">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Revenue (MTD)</p>
+                                <p class="text-2xl font-bold text-clara-navy mt-1">$42.5k</p>
+                                <p class="text-[10px] text-emerald-600 mt-1 font-bold flex items-center gap-1"><i class="fas fa-arrow-up"></i> 12%</p>
+                            </div>
+                            <!-- Submitted -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:border-clara-cyan/50 transition">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Submitted</p>
+                                <p class="text-2xl font-bold text-clara-navy mt-1">142</p>
+                                <p class="text-[10px] text-slate-400 mt-1">Claims sent</p>
+                            </div>
+                             <!-- Approved -->
+                             <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:border-clara-cyan/50 transition">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Approved</p>
+                                <p class="text-2xl font-bold text-emerald-600 mt-1">128</p>
+                                <p class="text-[10px] text-emerald-600 mt-1 font-bold">98% Clean Rate</p>
+                            </div>
+                            <!-- Outstanding -->
+                            <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:border-clara-cyan/50 transition">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Outstanding</p>
+                                <p class="text-2xl font-bold text-amber-500 mt-1">14</p>
+                                <p class="text-[10px] text-slate-400 mt-1">Avg. 4 days</p>
+                            </div>
+                            <!-- Co-pays -->
+                            <div class="bg-clara-navy p-5 rounded-2xl shadow-lg text-white relative overflow-hidden">
+                                <div class="absolute -right-4 -top-4 bg-white/10 w-20 h-20 rounded-full"></div>
+                                <p class="text-[10px] font-bold text-slate-300 uppercase tracking-wider relative z-10">Co-Pays</p>
+                                <p class="text-2xl font-bold mt-1 relative z-10">$3,200</p>
+                                <p class="text-[10px] text-clara-cyan mt-1 font-bold relative z-10">Auto-collected</p>
+                            </div>
+                        </div>
+
+                        <!-- Chart Area -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="lg:col-span-2 bg-white rounded-xl p-6 h-64 border border-slate-200 shadow-sm relative">
+                                 <div class="flex justify-between items-center mb-4">
+                                     <p class="text-xs font-bold text-slate-500 uppercase">Daily Cash Flow</p>
+                                     <i class="fas fa-ellipsis-h text-slate-300"></i>
+                                 </div>
+                                 <div class="flex items-end justify-between h-40 gap-2 px-2">
+                                     <!-- Bars -->
+                                     <div class="w-full bg-slate-100 rounded-t h-[40%]"></div>
+                                     <div class="w-full bg-slate-100 rounded-t h-[60%]"></div>
+                                     <div class="w-full bg-clara-cyan/30 rounded-t h-[50%]"></div>
+                                     <div class="w-full bg-clara-navy rounded-t h-[80%]"></div>
+                                     <div class="w-full bg-clara-navy rounded-t h-[70%]"></div>
+                                     <div class="w-full bg-clara-navy rounded-t h-[90%]"></div>
+                                     <div class="w-full bg-clara-cyan rounded-t h-[85%] relative group shadow-lg shadow-clara-cyan/30"></div>
+                                     <div class="w-full bg-slate-100 rounded-t h-[60%]"></div>
+                                 </div>
+                            </div>
+
+                            <!-- Analytics Sidebar -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                                <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-6">Payer Mix</h4>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-2">
+                                            <span class="text-slate-600 font-medium">BCBS</span>
+                                            <span class="font-bold text-clara-navy">45%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-clara-navy h-full rounded-full" style="width: 45%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-2">
+                                            <span class="text-slate-600 font-medium">Aetna</span>
+                                            <span class="font-bold text-clara-navy">30%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-clara-cyan h-full rounded-full" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-2">
+                                            <span class="text-slate-600 font-medium">United</span>
+                                            <span class="font-bold text-clara-navy">25%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-slate-300 h-full rounded-full" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem (Statistics Grid) -->
+    <section id="stats" class="py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-clara-navy">Why the old way is broken</h2>
+                <p class="text-slate-500 mt-2">The numbers behind the administrative burden.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat 1 -->
+                <div class="stat-card p-8 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-clara-cyan text-xs font-bold uppercase mb-3 tracking-wider">Overload</div>
+                    <h3 class="text-5xl font-bold text-clara-navy mb-2">40%</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Of a clinician's week is spent on non-clinical tasks.</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-card p-8 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-clara-cyan text-xs font-bold uppercase mb-3 tracking-wider">Denials</div>
+                    <h3 class="text-5xl font-bold text-clara-navy mb-2">20%</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Average denial rate in mental health billing.</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-card p-8 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-clara-cyan text-xs font-bold uppercase mb-3 tracking-wider">Lost Revenue</div>
+                    <h3 class="text-5xl font-bold text-clara-navy mb-2">65%</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Of denied claims are never resubmitted due to time.</p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="stat-card p-8 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-clara-cyan text-xs font-bold uppercase mb-3 tracking-wider">Payment Lag</div>
+                    <h3 class="text-5xl font-bold text-clara-navy mb-2">41 Days</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Average time for behavioral health claims reimbursement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-clara-slate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-clara-navy">Transparent Pricing</h2>
+                <p class="text-slate-500 mt-2 text-lg">Stop paying a "Success Tax" on your revenue.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Tier -->
+                <div class="pricing-card p-8 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="text-xl font-bold text-clara-navy">Starter</h3>
+                    <p class="text-sm text-slate-500 mt-1">For solo practitioners.</p>
+                    <div class="mt-6 mb-6">
+                        <span class="text-4xl font-bold text-clara-navy">$499</span>
+                        <span class="text-slate-400 font-medium">/mo</span>
+                        <div class="text-xs text-slate-400 mt-1 font-medium">+ $99/seat</div>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-600 flex-1">
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> Unlimited Claims</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> AI Scrubbing</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> Financial Dashboard</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> Real-Time Eligibility</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-4 text-center bg-slate-50 text-clara-navy font-bold rounded-xl hover:bg-slate-100 transition border border-slate-200">Request Access</a>
+                </div>
+
+                <!-- Growth Tier (Highlighted) -->
+                <div class="pricing-card p-8 bg-clara-navy rounded-3xl border border-clara-navy shadow-2xl relative transform md:-translate-y-4 z-10 text-white flex flex-col">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-clara-cyan text-clara-navy px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">Most Popular</div>
+                    <h3 class="text-xl font-bold">Growth</h3>
+                    <p class="text-sm text-slate-400 mt-1">For growing group practices.</p>
+                    <div class="mt-6 mb-6">
+                        <span class="text-5xl font-bold text-white">$1,499</span>
+                        <span class="text-slate-400 font-medium">/mo</span>
+                        <div class="text-xs text-clara-cyan mt-1 font-bold">+ $99/seat</div>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 flex-1">
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-clara-cyan"></i> Everything in Starter</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-clara-cyan"></i> Priority Processing</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-clara-cyan"></i> Dedicated Support</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-clara-cyan"></i> Advanced Analytics</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-4 text-center bg-clara-cyan text-clara-navy font-bold rounded-xl hover:bg-white transition shadow-lg shadow-clara-cyan/30">Request Access</a>
+                </div>
+
+                <!-- Enterprise Tier -->
+                <div class="pricing-card p-8 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="text-xl font-bold text-clara-navy">Enterprise</h3>
+                    <p class="text-sm text-slate-500 mt-1">For 13+ clinicians.</p>
+                    <div class="mt-6 mb-6">
+                        <span class="text-4xl font-bold text-clara-navy">$2,499</span>
+                        <span class="text-slate-400 font-medium">/mo</span>
+                        <div class="text-xs text-slate-400 mt-1 font-medium">+ $99/seat</div>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-600 flex-1">
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> Everything in Growth</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> API Access</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> Custom Reporting</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-500"></i> SLA Guarantee</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-4 text-center bg-slate-50 text-slate-700 font-bold rounded-xl hover:bg-slate-100 transition border border-slate-200">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD FORM (Contact Section) -->
+    <section id="contact" class="py-24 bg-white border-t border-slate-200">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="bg-slate-50 p-10 rounded-3xl shadow-xl border border-slate-200 text-center">
+                <h2 class="text-3xl font-bold text-clara-navy mb-4">Ready to reclaim your revenue?</h2>
+                <p class="text-slate-500 mb-8">Join the waitlist or get in touch for a demo.</p>
+                
+                <!-- NETLIFY FORM -->
+                <form name="lead-form" method="POST" data-netlify="true" class="space-y-4 max-w-lg mx-auto text-left">
+                    <input type="hidden" name="form-name" value="lead-form">
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-clara-navy mb-1">Your Name</label>
+                        <input type="text" name="name" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-clara-cyan" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-clara-navy mb-1">Email Address</label>
+                        <input type="email" id="email-field" name="email" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-clara-cyan" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-clara-navy mb-1">Tell us about your practice</label>
+                        <textarea id="message-field" name="message" rows="3" placeholder="e.g. 5 clinicians, currently using TherapyNotes..." class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-clara-cyan"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-clara-navy text-white px-6 py-4 rounded-xl font-bold hover:bg-opacity-90 transition shadow-lg shadow-clara-navy/20 mt-4">
+                        Send Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-1 mb-6 text-3xl font-bold tracking-tight text-clara-navy">
+                <span class="lowercase">clara</span>
+                <span class="block w-2.5 h-2.5 rounded-full bg-clara-cyan ml-1 mb-2"></span> 
+            </div>
+            <p class="text-slate-400 text-sm font-medium">© 2025 Clara Health Technologies, Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- CALCULATOR LOGIC (Vanilla JS) -->
+    <script>
+        const clinicianInput = document.getElementById('clinician-input');
+        const clinicianDisplay = document.getElementById('clinician-display');
+        const revenueInput = document.getElementById('revenue-input');
+        const savingsDisplay = document.getElementById('savings-display');
+        const timeDisplay = document.getElementById('time-display');
+        const btnPercent = document.getElementById('btn-percent');
+        const btnAdmin = document.getElementById('btn-admin');
+
+        let costType = 'percent'; // 'percent' or 'admin'
+
+        function setCostType(type) {
+            costType = type;
+            if(type === 'percent') {
+                btnPercent.classList.add('bg-clara-navy', 'text-white', 'border-clara-navy');
+                btnPercent.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                btnAdmin.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                btnAdmin.classList.remove('bg-clara-navy', 'text-white', 'border-clara-navy');
+            } else {
+                btnAdmin.classList.add('bg-clara-navy', 'text-white', 'border-clara-navy');
+                btnAdmin.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                btnPercent.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                btnPercent.classList.remove('bg-clara-navy', 'text-white', 'border-clara-navy');
+            }
+            calculate();
+        }
+
+        function calculate() {
+            const clinicians = parseInt(clinicianInput.value);
+            const revenue = parseInt(revenueInput.value);
+            
+            clinicianDisplay.innerText = clinicians;
+
+            // 1. Old Cost
+            let oldCost = 0;
+            if (costType === 'percent') {
+                oldCost = revenue * 0.06; // 6% Industry Standard
+            } else {
+                // Assume 40 hrs admin per 5 clinicians @ $25/hr
+                const adminHours = (clinicians / 5) * 40; 
+                oldCost = adminHours * 25; 
+            }
+
+            // 2. Clara Cost
+            let platformFee = 0;
+            if (clinicians <= 3) platformFee = 499;
+            else if (clinicians <= 12) platformFee = 1499;
+            else platformFee = 2499;
+
+            const seatFee = clinicians * 99;
+            const claraTotal = platformFee + seatFee;
+
+            // 3. Results
+            const monthlySavings = Math.max(0, oldCost - claraTotal);
+            const annualSavings = monthlySavings * 12;
+            const timeSaved = Math.round(clinicians * 4 * 12); // 4 hrs/clinician/month * 12
+
+            // Update UI
+            savingsDisplay.innerText = '$' + annualSavings.toLocaleString();
+            timeDisplay.innerText = timeSaved.toLocaleString() + ' Hours';
+        }
+
+        function scrollToContact() {
+            const contactSection = document.getElementById('contact');
+            const messageField = document.getElementById('message-field');
+            const savings = savingsDisplay.innerText;
+            
+            // Pre-fill the message
+            messageField.value = `I calculated potential savings of ${savings} per year with my current practice size. I'd like to learn more.`;
+            
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Event Listeners
+        clinicianInput.addEventListener('input', calculate);
+        revenueInput.addEventListener('input', calculate);
+
+        // Init
+        calculate();
+    </script>
+
+</body>
+</html>
